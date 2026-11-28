@@ -1,0 +1,43 @@
+
+```{r}
+library(tidyverse)
+```
+
+
+```{r}
+# Import fish abundance data
+fish_raw <- read_csv("data/fish_abundance.csv")
+
+seines_raw <- read_csv("data/fish_seines.csv")
+```
+
+```{r}
+# Keep beach-seine surveys for consistent sampling methods
+# Recode methods variable to lowercase for consistency
+
+fish <- fish_raw |>
+  filter(surveytype == "beach seine") |>
+  mutate(
+    method = recode(method,
+      "Count" = "count",
+      "PA" = "pa"
+    )
+  )
+```
+
+```{r}
+# Remove unknown species identifications
+fish <- fish |>
+  filter(fish_or_invert == "fish") |> 
+  filter(!startsWith(scientificname, "unknown")) |> 
+  filter(!startsWith(scientificname, "juvenile")) |>
+  filter(!scientificname %in% c(
+    "Syngnathus sp.",
+    "Hyphorhamphus sp.",
+    "Sphyraena sp.",
+    "Atherinops sp.",
+    "Hyporhamphus sp."
+  )) |>
+  filter(abundance != 0)
+```
+
