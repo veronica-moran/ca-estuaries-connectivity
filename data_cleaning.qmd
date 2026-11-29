@@ -1,43 +1,48 @@
-
 ```{r}
 library(tidyverse)
 ```
 
-
 ```{r}
-# Import fish abundance data
+# Import fish species and seine haul data
 fish_raw <- read_csv("data/fish_abundance.csv")
 
 seines_raw <- read_csv("data/fish_seines.csv")
 ```
 
 ```{r}
-# Keep beach-seine surveys for consistent sampling methods
-# Recode methods variable to lowercase for consistency
+# Keep beach-seine surveys and convert dates to a consistent format
 
-fish <- fish_raw |>
+fish_clean <- fish_raw |>
   filter(surveytype == "beach seine") |>
-  mutate(
-    method = recode(method,
-      "Count" = "count",
-      "PA" = "pa"
-    )
-  )
-```
-
-```{r}
-# Remove unknown species identifications
-fish <- fish |>
+  mutate(samplecollectiondate = as_date(mdy_hm(samplecollectiondate))) |>
+  # Remove unknown species identifications
   filter(fish_or_invert == "fish") |> 
   filter(!startsWith(scientificname, "unknown")) |> 
   filter(!startsWith(scientificname, "juvenile")) |>
   filter(!scientificname %in% c(
     "Syngnathus sp.",
-    "Hyphorhamphus sp.",
     "Sphyraena sp.",
     "Atherinops sp.",
     "Hyporhamphus sp."
   )) |>
-  filter(abundance != 0)
+  filter(abundance != 0) |> 
+  select(site_id = siteid, date = samplecollectiondate, region,
+       estuary_type = estuarytype, estuary_class = estuaryclass,
+       species = scientificname)
+```
+
+```{r}
+# Keep beach-seine surveys and convert dates to a consistent format
+seines_clean <- seines_raw |>
+  filter(surveytype == "beach seine") |>
+  mutate(samplecollectiondate = as_date(samplecollectiondate)) |> 
+  select(site_id = siteid, date = samplecollectiondate, region, estuary_type = estuarytype, estuary_class = estuaryclass,
+         haul = netreplicate, vegetation = net_savpresent)
+```
+
+```{r}
+# Creates a csv file and stores it in the output folder
+write_csv(fish_clean, "output/fish.csv")
+write_csv(seines_clean, "output/hauls.csv")
 ```
 
