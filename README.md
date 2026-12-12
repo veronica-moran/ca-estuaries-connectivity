@@ -16,6 +16,7 @@ Fish survey data were obtained from the [Southern California Coastal Water Resea
 The analysis uses fish abundance, seine haul, and estuary spatial data.
 
 ```r
+├── ca-estuaries-connectivity
 ├── .gitignore
 ├── README.md
 ├── data/                  # Ignored by Git
