@@ -1,5 +1,5 @@
 ---
-title: "Species Richness Analysis of California Estuaries"
+title: "Plenty of Fish in the Sea… But What About Estuaries?"
 description: "Comparing fish richness in perennially open and temporarily closed estuaries along the California coast."
 date: 11-30-2026
 categories: [Estuaries, Fish Ecology, Statistical Analysis, R]
@@ -15,6 +15,8 @@ format:
     #toc: true
     html-table-processing: none
 ---
+
+![Goleta Slough. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Goleta_Slough_and_Beach.jpg)](images/slough.jpg)
 
 # Background
 
@@ -286,17 +288,19 @@ est_points <- estuaries |>
   left_join(estuary_richness |> distinct(site_id, estuary_type),
             join_by(siteid == site_id))
 
-tm_basemap("Esri.NatGeoWorldMap", zoom = 4, alpha = 0.55) +
+tm_basemap("Esri.NatGeoWorldMap", alpha = 0.55) +
   tm_shape(est_points) +
-  tm_bubbles(fill = "estuary_type", fill.scale = tm_scale_categorical(
+  tm_bubbles(fill = "estuary_type",
+  fill.scale = tm_scale_categorical(
       values = c(
         "Perennially Open" = "#F8766D",
         "Temporarily Closed" = "#00BFC4"
       )), size = 0.6,
+      fill_alpha = 0.7,
   fill.legend = tm_legend(
       title = "Estuary Type",
       position = tm_pos_in("right", "top"),
-      bg.color = "white"
+      bg.color = "white",
     ))+
   tm_compass(position = c("left", "bottom"), size = 1.5) +
   tm_scalebar(position = c("left", "bottom")) +
@@ -308,7 +312,8 @@ tm_basemap("Esri.NatGeoWorldMap", zoom = 4, alpha = 0.55) +
     outer.bg.color = "white",
     frame = TRUE,
     legend.text.size = 0.65,
-    legend.title.size = 0.8
+    legend.title.size = 0.8,
+    inner.margins = c(0.07, 0.1, 0.07, 0.07)
   )
 ```
 
@@ -863,10 +868,22 @@ estuary_richness |>
 
 # Limitations
 
+Generally, closed estuaries were smaller than open estuaries, which limited the comparisons that could be made between estuaries of similar size. Area was included in the model, but the limited overlap in estuary sizes made comparisons less certain. Only 3 riverine estuaries were included, which limited comparisons between classes, making estimates less precise.
+
+Site ID was not included in the final model, so differences between individual estuaries and repeated sampling at one site were not accounted for. This could affect the standard errors, confidence intervals, and p-values.
+
+Perennially open and temporarily closed estuaries were the estuary types being compared, but the status of the estuary mouth at the time of sampling was not noted so status could not be included. Species richness only measures the number of different species, not which ones, so differences between community composition between estuary types could not be assessed. Fish that were not identified to the species level were excluded, and beach seine surveys may miss some species, so observed species richness may be underestimated.
+
+Freshwater inflow, which was not measured, may influence both whether an estuary's mouth closes and which fish are present, so the results show associations rather than causal effects.
 
 
 # Conclusion
 
+Fish species richness in temporarily closed esturaries was expected to be approximately 15% lower than in perennially open estuaries, after accounting for region, estuary class, sampling effort, and area. However, this was not significantly different than what could be expected by random chance alone. Therefore, this analysis did not find evidence of an association between estuary mouth connectivity (`estuary_type`) and fish species richness.
+
+Region, estuary area, and sampling effort were significantly associated with fish species richness. The northern and southern regions had large differences in species richness compared to the central region (reference), with the northern region having about 40% lower richness and the southern region about 50% higher. Regions could have different habitat and geographical factors, such as climate,turbidity, salinity, temperature, freshwater inflow, and nutrients, which may influence these differences. Estuary area and sampling effort were positively associated with fish species richness, which is consistent with the ecological patterns of the species–area relationship (SAR) and the species–sampling effort relationship (SSER). 
+
+Future analysis using a Poisson generalized linear mixed model could account for repeated sampling of the same site, and additional habitat variables could be included. Including additional estuaries, estuary mouth status at the time of sampling, flow, or abundance could help clarify the relationship between estuary mouth connectivity and fish species richness in California estuaries. As California's estuaries face increasing pressure from climate change and development, these insights could help guide conservation and restoration decisions.
 
 
 
@@ -890,3 +907,8 @@ estuary_richness |>
 [8] Jones, O. (n.d.). Species accumulation curves. RPubs. https://rpubs.com/jonesor/SACs
 
 [9] Kindt, R., & Oksanen, J. (n.d.). Species accumulation curves. vegan. https://vegandevs.github.io/vegan/reference/specaccum.html
+
+
+Immage Attribution
+
+Image: [Goleta Slough and Beach](https://commons.wikimedia.org/wiki/File:Goleta_Slough_and_Beach.jpg) by Damian Gadal, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.
