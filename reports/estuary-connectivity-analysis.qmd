@@ -625,8 +625,6 @@ fish_glm <- glm(
     family = poisson(link = "log"),
     data = estuary_richness
 )
-
-summary(fish_glm)
 ```
 
 
