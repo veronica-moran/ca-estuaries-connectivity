@@ -20,7 +20,13 @@ format:
 
 # Background
 
+Estuaries are biologically productive habitats that are found in areas where freshwater from rivers and streams meet the ocean. They support diverse communities and provide various ecological services including fish nursery habitats, nutrient cycling, coastal protection, carbon storage, refuge, and migration stopovers[@maciel2024habitats]. Fish assemblages in estuaries can serve as indicators of ecosystem health [@maciel2024habitats]. Differences in environmental conditions can influence the number and variety of fish species supported[@james2026seagrass]. Reduced habitat connectivity limits species movement and trophic interactions[@james2026seagrass]. Perennially open estuaries have been found to have higher species richness, resulting from their connection to the ocean, which allows continuous movement of marine species[@vasconcelos2015estuaries]. Other factors associated with fish species richness include geographic location, sea surface temperature, terrestrial primary productivity, estuary area, continental shelf width, and sampling effort[@vasconcelos2015estuaries].
 
+California estuaries vary in how consistently they remain connected to the ocean. Perennially open estuaries maintain a continuous connection, while temporarily closed estuaries can become separated from the ocean when sandbars form across their mouths[@clark2019estuaries]. These differences in connectivity may affect fish movement between marine and estuarine habitats, potentially influencing fish species richness.
+
+Fish biodiversity can be measured using species richness, which is the number of different species in an area. This analysis explores whether estuary mouth connectivity is associated with fish species richness in California estuaries. 
+
+Data for this analysis was collected by the California Estuary Marine Protected Area (EMPA) Monitoring Program [@sccwrpEMPA]. The program combines existing datasets with field surveys to assess environmental conditions, habitats, and ecological stressors. Standardized monitoring methods are used to evaluate the health and condition of estuaries statewide. The data was obtained from the Southern California Coastal Water Research Project's (SCCWRP) data portal [@sccwrpDataPortal]. A Poisson generalized linear model was used to analyze the relationship between estuary mouth connectivity and fish species richness.
 
 
 # Research Question
@@ -592,7 +598,7 @@ curve_df |>
 
 ### How Effort and Habitat Area Affect Fish Species Richness
 
-The Species–Area Relationship (SAR) is an ecological pattern where the observed number of species increases as habitat area increases [1]. Similarly, the Species–Sampling Effort Relationship (SSER) describes how observed richness increases with sampling effort. Both relationships are commonly modeled as power functions, which become linear on a log scale [1,2]. To account for these relationships, log-transformed sampling effort and estuary area were included in the Poisson model. Including both allows estuary types to be compared while accounting for differences in sampling effort and estuary size.
+The Species–Area Relationship (SAR) is an ecological pattern where the observed number of species increases as habitat area increases [@azovsky2011speciesarea]. Similarly, the Species–Sampling Effort Relationship (SSER) describes how observed richness increases with sampling effort. Both relationships are commonly modeled as power functions, which become linear on a log scale [@azovsky2011speciesarea, @bastazini2024powermodels]. To account for these relationships, log-transformed sampling effort and estuary area were included in the Poisson model. Including both allows estuary types to be compared while accounting for differences in sampling effort and estuary size.
 
 
 
@@ -872,43 +878,47 @@ Generally, closed estuaries were smaller than open estuaries, which limited the 
 
 Site ID was not included in the final model, so differences between individual estuaries and repeated sampling at one site were not accounted for. This could affect the standard errors, confidence intervals, and p-values.
 
-Perennially open and temporarily closed estuaries were the estuary types being compared, but the status of the estuary mouth at the time of sampling was not noted so status could not be included. Species richness only measures the number of different species, not which ones, so differences between community composition between estuary types could not be assessed. Fish that were not identified to the species level were excluded, and beach seine surveys may miss some species, so observed species richness may be underestimated.
+Perennially open and temporarily closed estuaries were the estuary types being compared, but the status of the estuary mouth at the time of sampling was not noted so status could not be included. Species richness only measures the number of different species, not which ones, so differences in community composition between estuary types could not be assessed. Fish that were not identified to the species level were excluded, and beach seine surveys may miss some species, so observed species richness may be underestimated.
 
 Freshwater inflow, which was not measured, may influence both whether an estuary's mouth closes and which fish are present, so the results show associations rather than causal effects.
 
 
 # Conclusion
 
-Fish species richness in temporarily closed esturaries was expected to be approximately 15% lower than in perennially open estuaries, after accounting for region, estuary class, sampling effort, and area. However, this was not significantly different than what could be expected by random chance alone. Therefore, this analysis did not find evidence of an association between estuary mouth connectivity (`estuary_type`) and fish species richness.
+Fish species richness in temporarily closed estuaries was expected to be approximately 15% lower than in perennially open estuaries, after accounting for region, estuary class, sampling effort, and area. However, this was not significantly different than what could be expected by random chance alone. Therefore, this analysis did not find evidence of an association between estuary mouth connectivity (`estuary_type`) and fish species richness.
 
-Region, estuary area, and sampling effort were significantly associated with fish species richness. The northern and southern regions had large differences in species richness compared to the central region (reference), with the northern region having about 40% lower richness and the southern region about 50% higher. Regions could have different habitat and geographical factors, such as climate,turbidity, salinity, temperature, freshwater inflow, and nutrients, which may influence these differences. Estuary area and sampling effort were positively associated with fish species richness, which is consistent with the ecological patterns of the species–area relationship (SAR) and the species–sampling effort relationship (SSER). 
+Region, estuary area, and sampling effort were significantly associated with fish species richness. The northern and southern regions had large differences in species richness compared to the central region (reference), with the northern region having about 40% lower richness and the southern region about 50% higher. Regions could have different habitat and geographical factors, such as climate, turbidity, salinity, temperature, freshwater inflow, and nutrients, which may influence these differences. Estuary area and sampling effort were positively associated with fish species richness, which is consistent with the ecological patterns of the species–area relationship (SAR) and the species–sampling effort relationship (SSER). 
 
 Future analysis using a Poisson generalized linear mixed model could account for repeated sampling of the same site, and additional habitat variables could be included. Including additional estuaries, estuary mouth status at the time of sampling, flow, or abundance could help clarify the relationship between estuary mouth connectivity and fish species richness in California estuaries. As California's estuaries face increasing pressure from climate change and development, these insights could help guide conservation and restoration decisions.
 
 
 
-## References
+### References
 
-[1] A. I. Azovsky, "Species–area and species–sampling effort relationships: disentangling the effects," Ecography, vol. 34, no. 1, pp. 18–30, 2011, doi: 10.1111/j.1600-0587.2010.06288.x.
+1. Maciel, E. B., Jovem-Azevêdo, D., Lima, C. S. da S., & Pessanha, A. L. M. (2024). Multiple habitats drive the functional diversity of fish assemblages in a tropical estuary. Marine Environmental Research, 195, 106379. https://doi.org/10.1016/j.marenvres.2024.106379
 
-[2] https://www.r-bloggers.com/2024/04/visualizing-power-models-in-species-area-relationships-using-r-shiny-an-interactive-educational-tool/
+2. James, A., et al. (2026). Functionally rich fish assemblages support greater rates of multiple ecological functions in seagrass meadows. Ecology and Evolution, 16(2). https://pmc.ncbi.nlm.nih.gov/articles/PMC12856372/
 
+3. Vasconcelos, R. P., Henriques, S., França, S., Pasquaud, S., Cardoso, I., Laborde, M., & Cabral, H. N. (2015). Global patterns and predictors of fish species richness in estuaries. Journal of Animal Ecology, 84(5), 1331–1341. https://doi.org/10.1111/1365-2656.12372
 
-[3] Gotelli, N. J., & Colwell, R. K. (2011). Estimating species richness. In A. E. Magurran & B. J. McGill (Eds.), Biological diversity: Frontiers in measurement and assessment (pp. 39–54). Oxford University Press.
+4. Clark, R. P., & O’Connor, K. M. (2019). A systematic survey of bar-built estuaries along the California coast. Estuarine, Coastal and Shelf Science, 226, 106285. https://doi.org/10.1016/j.ecss.2019.106285
 
-[4] Fish survey data were obtained from the [SCCWRP Data Portal](https://dataportal.sccwrp.org/).
+5. Southern California Coastal Water Research Project. (n.d.). EMPA monitoring. https://empa-sccwrp.hub.arcgis.com/
 
-[5] https://casrai.org/guides/likelihood-ratio-test-nested-models
+6. Southern California Coastal Water Research Project. (n.d.). SCCWRP data portal. https://dataportal.sccwrp.org/
 
-[6] https://ssc.wisc.edu/sscc/pubs/R_intro/book/4-4-variable-selection-functions.html
+7. Azovsky, A. I. (2011). Species–area and species–sampling effort relationships: Disentangling the effects. Ecography, 34(1), 18–30. https://doi.org/10.1111/j.1600-0587.2010.06288.x
 
-[7] Gomes, D. G. E. (2021). Using random effects in generalized linear mixed-effects models: Assessing a common ‘rule of thumb’. bioRxiv. https://doi.org/10.1101/2021.04.11.439357
+8. Bastazini, V. (2024). Visualizing power models in species-area relationships using R Shiny: An interactive educational tool. R-bloggers. https://www.r-bloggers.com/2024/04/visualizing-power-models-in-species-area-relationships-using-r-shiny-an-interactive-educational-tool/sconcelos et al. (2015). [Global patterns and predictors of fish species richness in estuaries](https://doi.org/10.1111/1365-2656.12372).
 
-[8] Jones, O. (n.d.). Species accumulation curves. RPubs. https://rpubs.com/jonesor/SACs
+9. Social Science Computing Cooperative. (n.d.). 4.4 Variable selection functions. University of Wisconsin–Madison. https://ssc.wisc.edu/sscc/pubs/R_intro/book/4-4-variable-selection-functions.html
 
-[9] Kindt, R., & Oksanen, J. (n.d.). Species accumulation curves. vegan. https://vegandevs.github.io/vegan/reference/specaccum.html
+### Resources
 
+Fish survey data were obtained from the [Southern California Coastal Water Research Project (SCCWRP) Data Portal](https://dataportal.sccwrp.org/) through the [California Estuarine Marine Protected Area (EMPA) Monitoring Program](https://empa-sccwrp.hub.arcgis.com/).
 
-Immage Attribution
+University of California, Santa Barbara. (2026). EDS 222: Statistics for Environmental Data Science (Fall 2026). Master of Environmental Data Science (MEDS). https://eds-222-stats-f26.github.io/
+
+### Immage Attribution
 
 Image: [Goleta Slough and Beach](https://commons.wikimedia.org/wiki/File:Goleta_Slough_and_Beach.jpg) by Damian Gadal, licensed under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons.
