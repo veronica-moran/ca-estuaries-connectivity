@@ -1,6 +1,8 @@
 
 # Plenty of Fish in the Sea... But What About Estuaries?
 
+![Goleta Slough. Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Goleta_Slough_and_Beach.jpg)](reports/images/slough.jpg)
+
 ## Purpose
 
 This repository contains an analysis of fish species richness in California estuaries. It explores whether estuary mouth connectivity is associated with species richness in perennially open and temporarily closed estuaries using a Poisson generalized linear model (GLM).
